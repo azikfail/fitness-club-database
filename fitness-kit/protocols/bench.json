@@ -1,0 +1,58 @@
+{
+  "before": {
+    "explain": {
+      "id": 1,
+      "select_type": "SIMPLE",
+      "table": "visits",
+      "partitions": null,
+      "type": "range",
+      "possible_keys": "uq_visit",
+      "key": "uq_visit",
+      "key_len": "9",
+      "ref": null,
+      "rows": 2222,
+      "filtered": 100.0,
+      "Extra": "Using where; Using index for skip scan"
+    },
+    "n": 118,
+    "times": [
+      1.76,
+      1.76,
+      1.75,
+      1.74,
+      2.01,
+      1.7,
+      1.85
+    ],
+    "median": 1.76,
+    "plan": "-> Aggregate: count(0)  (cost=1955 rows=1) (actual time=1.74..1.74 rows=1 loops=1)\n    -> Filter: ((visits.entered_at >= TIMESTAMP'2025-09-15 00:00:00') and (visits.entered_at < TIMESTAMP'2025-09-16 00:00:00'))  (cost=1733 rows=2222) (actual time=0.0133..1.74 rows=118 loops=1)\n        -> Covering index skip scan on visits using uq_visit over '2025-09-15 00:00:00' <= entered_at < '2025-09-16 00:00:00'  (cost=1733 rows=2222) (actual time=0.0125..1.72 rows=118 loops=1)\n"
+  },
+  "after": {
+    "explain": {
+      "id": 1,
+      "select_type": "SIMPLE",
+      "table": "visits",
+      "partitions": null,
+      "type": "range",
+      "possible_keys": "uq_visit,ix_visit_time",
+      "key": "ix_visit_time",
+      "key_len": "5",
+      "ref": null,
+      "rows": 118,
+      "filtered": 100.0,
+      "Extra": "Using where; Using index"
+    },
+    "n": 118,
+    "times": [
+      0.0322,
+      0.0324,
+      0.0327,
+      0.0321,
+      0.032,
+      0.0319,
+      0.032
+    ],
+    "median": 0.0321,
+    "plan": "-> Aggregate: count(0)  (cost=36.5 rows=1) (actual time=0.0321..0.0321 rows=1 loops=1)\n    -> Filter: ((visits.entered_at >= TIMESTAMP'2025-09-15 00:00:00') and (visits.entered_at < TIMESTAMP'2025-09-16 00:00:00'))  (cost=24.7 rows=118) (actual time=0.0121..0.0287 rows=118 loops=1)\n        -> Covering index range scan on visits using ix_visit_time over ('2025-09-15 00:00:00' <= entered_at < '2025-09-16 00:00:00')  (cost=24.7 rows=118) (actual time=0.0114..0.02 rows=118 loops=1)\n"
+  }
+}

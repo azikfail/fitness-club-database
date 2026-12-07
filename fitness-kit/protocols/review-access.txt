@@ -1,0 +1,3 @@
+course_report: `club_manager`@`%`; SELECT COUNT(*) FROM clients; result=1142
+coach_1: `club_coach`@`%`; SELECT COUNT(*) FROM clients; result=1142
+course_admin: `club_admin`@`%`; SELECT COUNT(*) FROM trainers; result=(10,)

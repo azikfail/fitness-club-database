@@ -1,0 +1,21 @@
+-- Роли после восстановления дампа в схему fitness на отдельном учебном сервере.
+USE fitness;
+CREATE ROLE IF NOT EXISTS 'club_admin','club_coach','club_manager';
+GRANT SELECT,INSERT,UPDATE(last_name,first_name,phone) ON fitness.clients TO 'club_admin';
+GRANT SELECT ON fitness.memberships TO 'club_admin';
+GRANT SELECT ON fitness.tariffs TO 'club_admin';
+GRANT SELECT ON fitness.sessions TO 'club_admin';
+GRANT SELECT ON fitness.active_memberships TO 'club_admin';
+GRANT EXECUTE ON PROCEDURE fitness.sell TO 'club_admin';
+GRANT EXECUTE ON PROCEDURE fitness.schedule_session TO 'club_admin';
+GRANT EXECUTE ON PROCEDURE fitness.reserve_seat TO 'club_admin';
+GRANT EXECUTE ON PROCEDURE fitness.cancel_booking TO 'club_admin';
+GRANT EXECUTE ON PROCEDURE fitness.check_in TO 'club_admin';
+GRANT EXECUTE ON PROCEDURE fitness.check_out TO 'club_admin';
+GRANT SELECT ON fitness.coach_roster TO 'club_coach';
+GRANT EXECUTE ON PROCEDURE fitness.mark_attendance TO 'club_coach';
+GRANT SELECT ON fitness.daily_sales TO 'club_manager';
+GRANT SELECT ON fitness.hourly_entries TO 'club_manager';
+GRANT SELECT ON fitness.daily_sessions TO 'club_manager';
+GRANT SELECT ON fitness.cohort_retention TO 'club_manager';
+GRANT SELECT ON fitness.monthly_sales TO 'club_manager';
